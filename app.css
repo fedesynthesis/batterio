@@ -1,0 +1,17 @@
+#status{background:#14090c!important}
+#status-progress{-webkit-appearance:none;appearance:none;height:8px;border:2px solid #ffbe34;border-radius:0;background:#2a1418}
+#status-progress::-webkit-progress-bar{background:#2a1418}
+#status-progress::-webkit-progress-value{background:#ffbe34}
+#metti{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;overflow:auto;touch-action:auto;background:#14090c;color:#fff;font:17px/1.45 -apple-system,system-ui,sans-serif;padding:max(16px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));box-sizing:border-box}
+#metti [hidden]{display:none}
+#metti .dentro{display:flex;gap:24px;align-items:center;max-width:620px}
+#metti img{width:112px;height:112px;border-radius:25px;flex:none}
+#metti h1{font-size:22px;line-height:1.2;margin:0 0 10px;color:#ffbe34}
+#metti ol{margin:0 0 14px;padding-left:22px}
+#metti li{margin:4px 0}
+#metti p{margin:0 0 14px;color:#ffd9a0;font-size:15px}
+#metti svg{width:20px;height:20px;vertical-align:-4px;fill:none;stroke:#5cb0ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#metti button{font:600 17px -apple-system,system-ui,sans-serif;min-height:46px;padding:0 24px;border:0;border-radius:10px;margin-right:10px;color:#fff;background:#4a3a42}
+#metti button.installa{color:#2a1206;background:#ffbe34}
+#avviso{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);z-index:15;padding:8px 16px;border-radius:8px;background:#14090ce6;color:#ffd878;font:600 14px -apple-system,system-ui,sans-serif;white-space:nowrap;pointer-events:none}
+@media (orientation:portrait){#metti .dentro{flex-direction:column;text-align:left;gap:18px}#metti img{width:128px;height:128px;border-radius:29px}}

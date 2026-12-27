@@ -1,0 +1,53 @@
+// Tiene il gioco sul telefono: dopo la prima apertura parte anche senza rete.
+// FILE lo scrive strumenti/prepara_app.py: a ogni versione si riscaricano solo i file cambiati.
+const FILE = {
+ "app.css": "54913ed9b283830cb4e8",
+ "app.js": "3a3949680851f7aa785f",
+ "gioco.mp3": "b4e52cdd1cedebe73260",
+ "icona-192.png": "a8efc4179619b72fb73d",
+ "icona-512.png": "5db29de284ab27f57ad1",
+ "icona-tonda.png": "c6625949a549e896e6e3",
+ "index.apple-touch-icon.png": "53d00a11d3caec76a528",
+ "index.audio.position.worklet.js": "be33985bc7160d6bf964",
+ "index.audio.worklet.js": "5b476a9c9ce642c0ee42",
+ "index.html": "071a1c69dfcb5cdcf734",
+ "index.icon.png": "86dcf969450089299be6",
+ "index.js": "33c94cb3175f3333b82e",
+ "index.pck": "cbdbed69361e8a922b25",
+ "index.png": "0f86a8e850c05eadb1eb",
+ "index.wasm": "fc74679e3b97f7687894",
+ "manifest.json": "dcb51d11e2b0e70cb8d2",
+ "menu.mp3": "229bcb275b426d501c78"
+};
+const CACHE = "gabri";
+const base = new URL("./", self.location).href;
+const chiave = (n) => base + n + "?impronta=" + FILE[n];
+
+async function scarica(n) {
+  const r = await fetch(base + n, { cache: "no-cache" });
+  if (!r.ok) throw new Error(n + " " + r.status);
+  const dati = await r.arrayBuffer();
+  const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", dati))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  if (!h.startsWith(FILE[n])) throw new Error(n + ": versione non ancora pronta");
+  return new Response(dati, { headers: { "Content-Type": r.headers.get("Content-Type") || "application/octet-stream" } });
+}
+
+self.addEventListener("install", (e) => e.waitUntil((async () => {
+  const c = await caches.open(CACHE);
+  for (const n of Object.keys(FILE)) if (!(await c.match(chiave(n)))) await c.put(chiave(n), await scarica(n));
+  await self.skipWaiting();
+})()));
+
+self.addEventListener("activate", (e) => e.waitUntil((async () => {
+  const c = await caches.open(CACHE), buone = new Set(Object.keys(FILE).map(chiave));
+  for (const r of await c.keys()) if (!buone.has(r.url)) await c.delete(r);
+  await self.clients.claim();
+})()));
+
+self.addEventListener("fetch", (e) => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== "GET" || !u.href.startsWith(base)) return;
+  const n = u.pathname.slice(new URL(base).pathname.length) || "index.html";
+  if (!(n in FILE)) return;
+  e.respondWith(caches.open(CACHE).then((c) => c.match(chiave(n))).then((r) => r || fetch(e.request)));
+});
