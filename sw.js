@@ -1,8 +1,8 @@
 // Tiene il gioco sul telefono: dopo la prima apertura parte anche senza rete.
 // FILE lo scrive strumenti/prepara_app.py: a ogni versione si riscaricano solo i file cambiati.
 const FILE = {
- "app.css": "a7abf2d58ca99c514991",
- "app.js": "a6f516e00b6fe90a6e38",
+ "app.css": "e860e68e474ade1533ea",
+ "app.js": "311a5ebad4d380b184fa",
  "gioco.mp3": "b4e52cdd1cedebe73260",
  "icona-192.png": "a8efc4179619b72fb73d",
  "icona-512.png": "5db29de284ab27f57ad1",
@@ -10,15 +10,16 @@ const FILE = {
  "index.apple-touch-icon.png": "53d00a11d3caec76a528",
  "index.audio.position.worklet.js": "be33985bc7160d6bf964",
  "index.audio.worklet.js": "5b476a9c9ce642c0ee42",
- "index.html": "ad097a0e2d28bb955a1e",
+ "index.html": "4806dbf262cf6df04676",
  "index.icon.png": "86dcf969450089299be6",
  "index.js": "33c94cb3175f3333b82e",
- "index.pck": "90271f13783829ddc705",
+ "index.pck": "8f261157003fe0540f7b",
  "index.png": "0f86a8e850c05eadb1eb",
  "index.wasm": "fc74679e3b97f7687894",
  "manifest.json": "dcb51d11e2b0e70cb8d2",
  "menu.mp3": "229bcb275b426d501c78",
  "montagna.m4a": "e4e3d0db9e676aa5f43a",
+ "musica.js": "f7dfdb5b82aad3fcd887",
  "officina.mp3": "78bfae71b5cd9e94783e",
  "ospedale.mp3": "0945ae8a65430e22f233",
  "strada.mp3": "62f8a11e4cff6ce1b8a3"

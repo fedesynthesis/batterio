@@ -6,6 +6,22 @@
   const sicuro = location.protocol === "https:" || location.hostname === "localhost";
   let invito = null, riquadro = null;
 
+  // Su iPhone tutti i controller hanno i tasti nell'ordine standard, ma a volte Safari dimentica di dirlo e il gioco non li riconosce
+  // (bugs.webkit.org 216191, capita chiudendo e riaprendo l'app col controller acceso).
+  const ordine = window.Gamepad && Object.getOwnPropertyDescriptor(Gamepad.prototype, "mapping");
+  if (iphone && ordine?.get) Object.defineProperty(Gamepad.prototype, "mapping", { configurable: true, get() { return ordine.get.call(this) || "standard"; } });
+
+  // Se il browser vede il controller ma non ha avvisato il gioco, lo si avvisa da qui.
+  const noti = new Set();
+  addEventListener("gamepadconnected", (e) => noti.add(e.gamepad?.index));
+  addEventListener("gamepaddisconnected", (e) => noti.delete(e.gamepad?.index));
+  setInterval(() => {
+    for (const p of navigator.getGamepads?.() ?? []) {
+      if (!p?.connected || noti.has(p.index)) continue;
+      const e = new Event("gamepadconnected"); e.gamepad = p; dispatchEvent(e);
+    }
+  }, 1000);
+
   addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); invito = e; if (riquadro) mostraInstalla(); });
 
   function mostraInstalla() {
@@ -37,6 +53,14 @@
     d.remove();
     return [...n, innerWidth, innerHeight].join(" ");
   };
+
+  // Durante il caricamento: un tocco basta a far partire la musica. A gioco pronto se ne va con la barra (poi c'è la schermata del menu).
+  function invitaAlTocco() {
+    const d = document.createElement("div");
+    d.id = "tocca"; d.textContent = telefono ? "Tocca lo schermo: parte la musica" : "Fai clic: parte la musica"; d.hidden = true;
+    document.getElementById("status").appendChild(d);
+    const t = setInterval(() => { d.hidden = !musica.bloccata(); if (!d.isConnected) clearInterval(t); }, 100);
+  }
 
   // con un'azione l'avviso resta finché non lo si tocca
   function avviso(testo, azione) {
@@ -89,6 +113,7 @@
 
   addEventListener("DOMContentLoaded", () => {
     if (telefono && !app) istruzioni();
+    invitaAlTocco();
     // la prima volta si copia il gioco solo quando è partito, per non rallentarlo; poi si cerca subito una versione nuova
     if (navigator.serviceWorker?.controller) return void senzaRete().catch(console.warn);
     const t = setInterval(() => { if (!document.getElementById("status")) { clearInterval(t); senzaRete().catch(console.warn); } }, 1000);

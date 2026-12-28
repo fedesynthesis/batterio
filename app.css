@@ -2,6 +2,9 @@
 #status-progress{-webkit-appearance:none;appearance:none;height:8px;border:2px solid #ffbe34;border-radius:0;background:#2a1418}
 #status-progress::-webkit-progress-bar{background:#2a1418}
 #status-progress::-webkit-progress-value{background:#ffbe34}
+#tocca{position:absolute;left:0;right:0;top:max(6%,env(safe-area-inset-top));text-align:center;color:#ffd878;font:600 17px -apple-system,system-ui,sans-serif;animation:tocca 1.2s steps(2,jump-none) infinite}
+#tocca[hidden]{display:none}
+@keyframes tocca{from{opacity:1}to{opacity:.35}}
 #metti{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;overflow:auto;touch-action:auto;background:#14090c;color:#fff;font:17px/1.45 -apple-system,system-ui,sans-serif;padding:max(16px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));box-sizing:border-box}
 #metti [hidden]{display:none}
 #metti .dentro{display:flex;gap:24px;align-items:center;max-width:620px}
