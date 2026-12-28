@@ -28,6 +28,16 @@
     if (invito) mostraInstalla();
   }
 
+// quanto spazio si prendono tacca, angoli e barra in basso: lo legge il gioco (scripts/schermo.gd)
+  window.bordi = () => {
+    const d = document.createElement("div");
+    d.style.cssText = "position:fixed;visibility:hidden;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)";
+    document.body.appendChild(d);
+    const s = getComputedStyle(d), n = [s.paddingLeft, s.paddingRight, s.paddingBottom].map(parseFloat);
+    d.remove();
+    return [...n, innerWidth, innerHeight].join(" ");
+  };
+
   // con un'azione l'avviso resta finché non lo si tocca
   function avviso(testo, azione) {
     document.getElementById("avviso")?.remove();

@@ -2,7 +2,7 @@
 // FILE lo scrive strumenti/prepara_app.py: a ogni versione si riscaricano solo i file cambiati.
 const FILE = {
  "app.css": "a7abf2d58ca99c514991",
- "app.js": "d56f0433ac09dff1844c",
+ "app.js": "3915489fb28f8b291a1e",
  "gioco.mp3": "b4e52cdd1cedebe73260",
  "icona-192.png": "a8efc4179619b72fb73d",
  "icona-512.png": "5db29de284ab27f57ad1",
@@ -10,10 +10,10 @@ const FILE = {
  "index.apple-touch-icon.png": "53d00a11d3caec76a528",
  "index.audio.position.worklet.js": "be33985bc7160d6bf964",
  "index.audio.worklet.js": "5b476a9c9ce642c0ee42",
- "index.html": "8bf0d3d1a533df8b25c2",
+ "index.html": "71bd59a10e8adf915ff5",
  "index.icon.png": "86dcf969450089299be6",
  "index.js": "33c94cb3175f3333b82e",
- "index.pck": "a6960f84fc64ee48d88b",
+ "index.pck": "e501861d2a9039cc9ab0",
  "index.png": "0f86a8e850c05eadb1eb",
  "index.wasm": "fc74679e3b97f7687894",
  "manifest.json": "dcb51d11e2b0e70cb8d2",
