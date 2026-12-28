@@ -28,25 +28,59 @@
     if (invito) mostraInstalla();
   }
 
-  function avviso(testo) {
-    const d = document.createElement("div");
+  // con un'azione l'avviso resta finché non lo si tocca
+  function avviso(testo, azione) {
+    document.getElementById("avviso")?.remove();
+    const d = document.createElement(azione ? "button" : "div");
     d.id = "avviso"; d.textContent = testo; document.body.appendChild(d);
-    setTimeout(() => d.remove(), 3500);
+    if (azione) d.onclick = azione; else setTimeout(() => d.remove(), 3500);
   }
 
-  // il primo avviso arriva quando la copia sul telefono è completa, i successivi quando c'è una versione nuova
+  // Versione nuova: nel menu il gioco riparte da solo, a metà livello si aspetta un tocco o il ritorno al menu.
+  let nuova = false;
+  const nelMenu = () => !window.musica || !window.musica.stato().startsWith("gioco");
+  function aggiorna() {
+    nuova = true;
+    if (nelMenu()) return location.reload();
+    avviso("Nuova versione: tocca qui per aggiornare", () => location.reload());
+  }
+
   if (sicuro && navigator.serviceWorker) {
-    const prima = !navigator.serviceWorker.controller;
-    navigator.serviceWorker.addEventListener("controllerchange", () => avviso(prima ? "Pronto: ora funziona anche senza rete" : "Nuova versione pronta: chiudi e riapri"));
+    let prima = !navigator.serviceWorker.controller; // la prima copia sul telefono non è un aggiornamento
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (prima) { prima = false; avviso("Pronto: ora funziona anche senza rete"); } else aggiorna();
+    });
+    navigator.serviceWorker.addEventListener("message", (e) => { if (e.data === "ti aggiorni?") e.ports[0].postMessage("si"); }); // vedi sw.js
+    navigator.serviceWorker.startMessages();
+    setInterval(() => { if (nuova && nelMenu()) location.reload(); }, 1000);
   }
 
   async function senzaRete() {
-    if (sicuro && navigator.serviceWorker) await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" });
+    if (!sicuro || !navigator.serviceWorker) return;
+    const r = await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" });
+    const cerca = () => r.update().catch(() => {});
+    r.addEventListener("updatefound", () => { if (navigator.serviceWorker.controller && nelMenu()) avviso("Scarico la nuova versione..."); });
+    // su iPhone l'app resta aperta anche quando si torna alla Home: si cerca a ogni ritorno
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) cerca(); });
+    cerca();
   }
+
+  // col controller non si tocca lo schermo e il telefono si spegnerebbe da solo
+  let sveglio = null;
+  async function tieniSveglio() {
+    const pad = navigator.getGamepads ? [...navigator.getGamepads()].some((p) => p && p.connected) : false;
+    if (!pad || document.hidden || !navigator.wakeLock || (sveglio && !sveglio.released)) return;
+    try { sveglio = await navigator.wakeLock.request("screen"); } catch {}
+  }
+  addEventListener("gamepadconnected", tieniSveglio);
+  addEventListener("gamepaddisconnected", () => { sveglio?.release(); sveglio = null; });
+  document.addEventListener("visibilitychange", tieniSveglio);
+  addEventListener("touchend", tieniSveglio);
 
   addEventListener("DOMContentLoaded", () => {
     if (telefono && !app) istruzioni();
-    // si copia il gioco sul telefono solo quando è partito, per non rallentare la prima apertura
+    // la prima volta si copia il gioco solo quando è partito, per non rallentarlo; poi si cerca subito una versione nuova
+    if (navigator.serviceWorker?.controller) return void senzaRete().catch(console.warn);
     const t = setInterval(() => { if (!document.getElementById("status")) { clearInterval(t); senzaRete().catch(console.warn); } }, 1000);
   });
 })();

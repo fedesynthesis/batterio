@@ -1,8 +1,8 @@
 // Tiene il gioco sul telefono: dopo la prima apertura parte anche senza rete.
 // FILE lo scrive strumenti/prepara_app.py: a ogni versione si riscaricano solo i file cambiati.
 const FILE = {
- "app.css": "54913ed9b283830cb4e8",
- "app.js": "3a3949680851f7aa785f",
+ "app.css": "a7abf2d58ca99c514991",
+ "app.js": "d56f0433ac09dff1844c",
  "gioco.mp3": "b4e52cdd1cedebe73260",
  "icona-192.png": "a8efc4179619b72fb73d",
  "icona-512.png": "5db29de284ab27f57ad1",
@@ -10,10 +10,10 @@ const FILE = {
  "index.apple-touch-icon.png": "53d00a11d3caec76a528",
  "index.audio.position.worklet.js": "be33985bc7160d6bf964",
  "index.audio.worklet.js": "5b476a9c9ce642c0ee42",
- "index.html": "8f954dc7c3a452ffb189",
+ "index.html": "8bf0d3d1a533df8b25c2",
  "index.icon.png": "86dcf969450089299be6",
  "index.js": "33c94cb3175f3333b82e",
- "index.pck": "8cb94060a4ba3f9a52cf",
+ "index.pck": "a6960f84fc64ee48d88b",
  "index.png": "0f86a8e850c05eadb1eb",
  "index.wasm": "fc74679e3b97f7687894",
  "manifest.json": "dcb51d11e2b0e70cb8d2",
@@ -42,7 +42,19 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
   const c = await caches.open(CACHE), buone = new Set(Object.keys(FILE).map(chiave));
   for (const r of await c.keys()) if (!buone.has(r.url)) await c.delete(r);
   await self.clients.claim();
+  svegliaLeVecchie(); // senza aspettarla: la pagina si ricarica solo ad attivazione finita
 })()));
+
+// Le prime versioni non si aggiornavano da sole: se una pagina aperta non risponde è una di quelle, e la si ricarica da qui.
+async function svegliaLeVecchie() {
+  for (const p of await self.clients.matchAll({ type: "window" })) {
+    const risponde = await new Promise((si) => {
+      const c = new MessageChannel(); c.port1.onmessage = () => si(true); setTimeout(() => si(false), 1500);
+      p.postMessage("ti aggiorni?", [c.port2]);
+    });
+    if (!risponde) p.navigate(p.url).catch(() => {});
+  }
+}
 
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);

@@ -14,4 +14,5 @@
 #metti button{font:600 17px -apple-system,system-ui,sans-serif;min-height:46px;padding:0 24px;border:0;border-radius:10px;margin-right:10px;color:#fff;background:#4a3a42}
 #metti button.installa{color:#2a1206;background:#ffbe34}
 #avviso{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);z-index:15;padding:8px 16px;border-radius:8px;background:#14090ce6;color:#ffd878;font:600 14px -apple-system,system-ui,sans-serif;white-space:nowrap;pointer-events:none}
+button#avviso{top:auto;bottom:max(12px,env(safe-area-inset-bottom));pointer-events:auto;border:0;padding:12px 20px;background:#ffbe34;color:#1b0f12}
 @media (orientation:portrait){#metti .dentro{flex-direction:column;text-align:left;gap:18px}#metti img{width:128px;height:128px;border-radius:29px}}
