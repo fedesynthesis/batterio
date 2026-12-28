@@ -10,14 +10,17 @@ const FILE = {
  "index.apple-touch-icon.png": "53d00a11d3caec76a528",
  "index.audio.position.worklet.js": "be33985bc7160d6bf964",
  "index.audio.worklet.js": "5b476a9c9ce642c0ee42",
- "index.html": "71bd59a10e8adf915ff5",
+ "index.html": "f0075a1bb9780b0f096a",
  "index.icon.png": "86dcf969450089299be6",
  "index.js": "33c94cb3175f3333b82e",
- "index.pck": "e501861d2a9039cc9ab0",
+ "index.pck": "5f01611dd1d6909883bc",
  "index.png": "0f86a8e850c05eadb1eb",
  "index.wasm": "fc74679e3b97f7687894",
  "manifest.json": "dcb51d11e2b0e70cb8d2",
- "menu.mp3": "229bcb275b426d501c78"
+ "menu.mp3": "229bcb275b426d501c78",
+ "officina.mp3": "78bfae71b5cd9e94783e",
+ "ospedale.mp3": "0945ae8a65430e22f233",
+ "strada.mp3": "62f8a11e4cff6ce1b8a3"
 };
 const CACHE = "gabri";
 const base = new URL("./", self.location).href;
