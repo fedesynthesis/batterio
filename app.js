@@ -48,7 +48,7 @@
 
   // Versione nuova: nel menu il gioco riparte da solo, a metà livello si aspetta un tocco o il ritorno al menu.
   let nuova = false;
-  const nelMenu = () => !window.musica || !window.musica.stato().startsWith("gioco");
+  const nelMenu = () => window.menuAperto !== false; // lo dice il gioco, vedi menu.gd
   function aggiorna() {
     nuova = true;
     if (nelMenu()) return location.reload();
