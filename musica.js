@@ -2,7 +2,7 @@
 // Parte appena si apre l'app, già durante il caricamento. I telefoni non fanno suonare niente prima di un tocco:
 // in quel caso parte al primo tocco, dovunque sia (scritta in app.js, schermata "Tocca per iniziare" in scripts/menu.gd).
 window.musica = (function () {
-  const fine = { menu: 120.4, gioco: 172.2, ospedale: 176.6, strada: 174.8, officina: 173.4, montagna: 177.4, lido: 176.2, battaglia: 169.2 }; // secondo in cui ricomincia, come BRANI in musica.gd
+  const fine = { menu: 120.4, gioco: 172.2, ospedale: 176.6, strada: 174.8, officina: 173.4, montagna: 177.4, lido: 172.8, battaglia: 169.2 }; // secondo in cui ricomincia, come BRANI in musica.gd
   const aac = { montagna: 1, lido: 1, battaglia: 1 }; // gli altri sono mp3
   const url = {}, inArrivo = {}, e = new Audio();
   let ora = "", si = true, libera = false;
