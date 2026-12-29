@@ -11,10 +11,10 @@ const FILE = {
  "index.apple-touch-icon.png": "53d00a11d3caec76a528",
  "index.audio.position.worklet.js": "be33985bc7160d6bf964",
  "index.audio.worklet.js": "5b476a9c9ce642c0ee42",
- "index.html": "53b7e5f6a0145e2a3b3b",
+ "index.html": "d0429d0b8b3467c374cb",
  "index.icon.png": "86dcf969450089299be6",
  "index.js": "33c94cb3175f3333b82e",
- "index.pck": "0f1e7b69b80d7651ad44",
+ "index.pck": "69419baf45c3b2e40558",
  "index.png": "4101368320ce728c540d",
  "index.wasm": "fc74679e3b97f7687894",
  "lido.m4a": "8c896f023dd3e702f99c",
@@ -25,8 +25,8 @@ const FILE = {
  "officina.mp3": "78bfae71b5cd9e94783e",
  "ospedale.mp3": "0945ae8a65430e22f233",
  "strada.mp3": "62f8a11e4cff6ce1b8a3",
- "suoni.js": "80ddd8295ef1cc3c3199",
- "suoni.wav": "50894a501dab8a0c734b"
+ "suoni.js": "a79ef1a58ce212f085e3",
+ "suoni.wav": "fd9cfc98f2b617853c2a"
 };
 const CACHE = "gabri";
 const base = new URL("./", self.location).href;
