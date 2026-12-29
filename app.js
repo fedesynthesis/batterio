@@ -35,7 +35,7 @@
       : ["Apri il menu <b>⋮</b> del browser", "Scegli <b>Aggiungi a schermata Home</b> o <b>Installa app</b>", "Apri il gioco dalla sua icona"];
     riquadro = document.createElement("div");
     riquadro.id = "metti";
-    riquadro.innerHTML = "<div class=dentro><img src=icona-192.png alt=''><div><h1>Metti il gioco nella schermata Home</h1><ol>" + passi.map((p) => "<li>" + p + "</li>").join("") + "</ol>" +
+    riquadro.innerHTML = "<div class=dentro><img src=icona-192.png?v=abcf7305 alt=''><div><h1>Metti il gioco nella schermata Home</h1><ol>" + passi.map((p) => "<li>" + p + "</li>").join("") + "</ol>" +
       (sicuro ? "" : "<p>Da questo indirizzo funziona solo con il Mac acceso e sulla stessa Wi-Fi.</p>") +
       "<button class=installa hidden>Installa</button><button class=gioca>Gioca qui</button></div></div>";
     document.body.appendChild(riquadro);
